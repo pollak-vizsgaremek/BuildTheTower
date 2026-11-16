@@ -6,6 +6,7 @@ import { config } from './config.js';
 import { authRouter } from './controller/auth.controller.js';
 import { projectRouter } from './controller/project.controller.js';
 import { dashboardRouter } from './controller/dashboard.controller.js';
+import { workforceRouter } from './controller/workforce.controller.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -21,6 +22,7 @@ app.use(cookieParser());
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/projects', projectRouter);
 app.use('/api/v1/dashboard', dashboardRouter);
+app.use('/api/v1/workforce', workforceRouter);
 app.use((_req, res) => res.status(404).json({ message: 'Nem található végpont.' }));
 app.use((error, _req, res, _next) => {
   if (error instanceof UniqueConstraintError) return res.status(409).json({ message: 'Ez az e-mail cím vagy felhasználónév már foglalt.' });

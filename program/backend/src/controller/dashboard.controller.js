@@ -1,6 +1,5 @@
 import { Router } from 'express';
-import PdfPrinter from 'pdfmake';
-import fonts from 'pdfmake/build/vfs_fonts.js';
+import { pdfPrinter as printer } from '../utils/pdf.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { getDashboard, saveDashboardRecord, completeTask, importDashboardSamples } from '../service/dashboard.service.js';
 
@@ -14,7 +13,6 @@ dashboardRouter.put('/tasks/:id', async (req, res) => res.json({ task: await sav
 dashboardRouter.patch('/tasks/:id', async (req, res) => res.json({ task: await completeTask(req.user.id, req.params.id, req.body?.completed) }));
 dashboardRouter.put('/attendance', async (req, res) => res.json({ attendance: await saveDashboardRecord(req.user.id, 'attendance', req.body) }));
 dashboardRouter.put('/monthly', async (req, res) => res.json({ monthly: await saveDashboardRecord(req.user.id, 'monthly', req.body) }));
-const printer = new PdfPrinter({ Roboto: { normal: Buffer.from(fonts['Roboto-Regular.ttf'], 'base64'), bold: Buffer.from(fonts['Roboto-Medium.ttf'], 'base64') } });
 dashboardRouter.get('/export.pdf', async (req, res, next) => {
   const data = await getDashboard(req.user.id, req.query.date);
   const doc = printer.createPdfKitDocument({

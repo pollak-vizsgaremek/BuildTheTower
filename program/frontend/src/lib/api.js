@@ -23,3 +23,4 @@ export async function request(path, options = {}) {
 export const api = (path, options) => request(`/auth${path}`, options);
 export const projectsApi = (path = '', options) => request(`/projects${path}`, options);
 export const dashboardApi = (path = '', options) => request(`/dashboard${path}`, options);
+export const workforceApi = (path = '', options) => request(`/workforce${path}`, options);

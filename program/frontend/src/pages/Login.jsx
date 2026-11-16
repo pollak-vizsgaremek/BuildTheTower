@@ -41,7 +41,7 @@ export default function Login() {
     </fieldset></form>
     <GoogleSignIn disabled={busy} onCredential={credential => submit('/google', { credential, rememberMe: values.rememberMe })} />
     <p className="switch-page">Még nincs fiókja? <Link to="/register">Regisztráció</Link></p>
-    <footer className="auth-footer">Aktív Munkaterület – Budaparl Építési Csoport<span>Tervrajzok &amp; Dokumentumok</span></footer>
+    <footer className="auth-footer">Aktív Munkaterület<span>Tervrajzok &amp; Dokumentumok</span></footer>
     <dialog ref={dialog} className="help-dialog" aria-labelledby="password-help-title"><button className="dialog-close" aria-label="Bezárás" onClick={() => dialog.current.close()}><X /></button>
       <h2 id="password-help-title">Elfelejtette a jelszavát?</h2><p>Jelszava visszaállításához kérje a munkaterület rendszergazdájának segítségét. Az automatikus e-mailes jelszó-visszaállítás még nem érhető el.</p><p>Google-fiók esetén a Google bejelentkezési felületén állíthatja vissza a hozzáférését.</p><button className="primary-button" onClick={() => dialog.current.close()}>Rendben</button>
     </dialog>

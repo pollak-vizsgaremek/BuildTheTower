@@ -4,7 +4,7 @@ const features = [[FolderClosed, 'Dokumentumok kezelése'], [PanelsTopLeft, 'Ter
 export default function AuthLayout({ title, subtitle, children, variant = '' }) {
   return <main className={`auth-page ${variant}`}>
     <section className="brand-panel" aria-label="Aktív Munkaterület bemutatkozás"><div className="brand-content">
-      <div className="brand"><BuildingMark /><p>AKTÍV MUNKATERÜLET<span>Budaparl Építési Csoport</span></p></div>
+      <div className="brand"><BuildingMark /><p>AKTÍV MUNKATERÜLET<span>Építési Csoportok számára</span></p></div>
       <h1>Tervrajzok &amp;<br />Dokumentumok</h1>
       <p className="brand-description">Hatékony projektmenedzsment<br className="desktop-break" /> és dokumentumkezelés egy helyen.</p>
       <ul className="features">{features.map(([Icon, text]) => <li key={text}><Icon strokeWidth={2} /><span>{text}</span></li>)}</ul>
