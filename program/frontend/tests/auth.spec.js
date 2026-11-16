@@ -19,10 +19,12 @@ test('registration, session restore, logout, wrong password and remembered login
   await expect(page.getByLabel('Jelszó', { exact: true })).toHaveAttribute('type', 'text');
   await page.getByRole('button', { name: 'Regisztráció', exact: true }).click();
   await expect(page).toHaveURL(/\/Vezerlopult$/);
-  await expect(page.getByRole('heading', { name: `Üdvözlünk, ${suffix}!` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vezérlőpult', exact: true })).toBeVisible();
+  await expect(page.locator('.dashboard-heading')).toContainText(`Üdvözlünk, ${suffix}!`);
   expect((await context.cookies()).find(cookie => cookie.name === 'btt_session').httpOnly).toBe(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: `Üdvözlünk, ${suffix}!` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Vezérlőpult', exact: true })).toBeVisible();
+  await page.locator('.profile-dropdown > summary').click();
   await page.getByRole('button', { name: 'Kijelentkezés', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   expect((await context.cookies()).find(cookie => cookie.name === 'btt_session')).toBeUndefined();

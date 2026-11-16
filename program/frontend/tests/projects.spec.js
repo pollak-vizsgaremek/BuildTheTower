@@ -32,6 +32,10 @@ test('project workspace, filters, views, database persistence and milestones', a
   await page.getByRole('button', { name: 'Szűrők törlése', exact: true }).click();
   await page.getByRole('button', { name: 'Új projekt indítása', exact: true }).click();
   const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await page.getByRole('button', { name: 'Új projekt indítása', exact: true }).click();
   await dialog.getByLabel('Projekt neve', { exact: true }).fill(`Teszt építkezés ${suffix}`);
   await dialog.getByLabel('Projektkód', { exact: true }).fill(`TEST-${Date.now()}`);
   await dialog.getByLabel('Helyszín', { exact: true }).fill('Budapest, Teszt utca 12.');

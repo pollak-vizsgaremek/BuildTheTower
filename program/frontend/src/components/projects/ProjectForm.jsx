@@ -29,7 +29,7 @@ export default function ProjectForm({ project, onClose, onSaved }) {
     finally { setBusy(false); }
   }
   const input = (name, label, attributes = {}) => <label className={`editor-field ${['name', 'location', 'currentPhase'].includes(name) ? 'field-span' : ''}`}>
-    <span>{label}</span><input name={name} value={values[name]} onChange={change} required aria-invalid={Boolean(fields[name])} aria-describedby={fields[name] ? `project-${name}-error` : undefined} {...attributes} />
+    <span id={`project-${name}-label`}>{label}</span><input name={name} value={values[name]} onChange={change} required aria-labelledby={`project-${name}-label`} aria-invalid={Boolean(fields[name])} aria-describedby={fields[name] ? `project-${name}-error` : undefined} {...attributes} />
     {fields[name] && <small className="field-error" id={`project-${name}-error`}>{fields[name]}</small>}
   </label>;
   const select = (name, label, options) => <label className="editor-field"><span>{label}</span><select name={name} value={values[name]} onChange={change}>{Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>;
@@ -37,7 +37,7 @@ export default function ProjectForm({ project, onClose, onSaved }) {
     <p className="dialog-intro">A projekt adatai a saját munkaterületedre kerülnek.</p>
     <form onSubmit={submit}><fieldset disabled={busy}><div className="editor-grid">
       {input('name', 'Projekt neve', { maxLength: 150, placeholder: 'Pl. Duna Pearl Lakópark B Épület' })}
-      {input('code', 'Projektkód', { maxLength: 30, placeholder: `PRJ-${currentDate.slice(0, 4)}-01`, pattern: '[A-Za-z0-9_-]+' })}
+      {input('code', 'Projektkód', { maxLength: 30, placeholder: `PRJ-${currentDate.slice(0, 4)}-01`, pattern: '(?:[A-Za-z0-9_]|-)+' })}
       {select('status', 'Státusz', projectStatuses)}
       {input('location', 'Helyszín', { maxLength: 255, placeholder: 'Település, utca, házszám' })}
       {input('startDate', 'Kezdés', { type: 'date', min: '2000-01-01', max: '2100-12-31' })}
