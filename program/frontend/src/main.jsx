@@ -5,13 +5,13 @@ import AuthProvider from "./auth/AuthProvider";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import "./styles.css";
 
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const Home = lazy(() => import("./pages/Home"));
-const Privacy = lazy(() => import("./pages/Privacy"));
-const Projektek = lazy(() => import("./pages/Projektek"));
-const Munkatarsak = lazy(() => import("./pages/Munkatarsak"));
-const Dokumentumok = lazy(() => import("./pages/Dokumentumok"));
+const Login = lazy(() => import("./pages/Login.jsx"));
+const Register = lazy(() => import("./pages/Register.jsx"));
+const Home = lazy(() => import("./pages/Home.jsx"));
+const Privacy = lazy(() => import("./pages/Privacy.jsx"));
+const Projektek = lazy(() => import("./pages/Projektek.jsx"));
+const Munkatarsak = lazy(() => import("./pages/Munkatarsak.jsx"));
+const Dokumentumok = lazy(() => import("./pages/Dokumentumok.jsx"));
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
