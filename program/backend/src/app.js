@@ -46,15 +46,13 @@ app.use((error, _req, res, _next) => {
         ? 503
         : 500;
   if (status === 500) console.error("Szerverhiba:", error.name);
-  res
-    .status(status)
-    .json({
-      message:
-        status === 500
-          ? "Szerverhiba történt. Kérjük, próbáld újra később."
-          : error.type === "entity.parse.failed"
-            ? "Hibás JSON kérés."
-            : error.message,
-      fields: error.fields,
-    });
+  res.status(status).json({
+    message:
+      status === 500
+        ? "Szerverhiba történt. Kérjük, próbáld újra később."
+        : error.type === "entity.parse.failed"
+          ? "Hibás JSON kérés."
+          : error.message,
+    fields: error.fields,
+  });
 });
