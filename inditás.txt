@@ -1,1 +1,10 @@
-Indítás: MySQL elindítása után a backendben npm run db:create, majd npm run db:migrate, majd npm run dev; a frontendben npm run dev. Cím: http://localhost:5173.
+Első indítás (csak egyszer kell):
+1. program\backend mappában: npm install, majd Copy-Item .env.example .env
+2. A .env fájlban az ACCESS_TOKEN_SECRET értékét cseréld le egy véletlen titokra. Generálás:
+   node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+   Figyelem: a Copy-Item parancsot később ne futtasd újra, mert felülírja a beállított .env fájlt.
+3. MySQL elindítása után a backendben: npm run db:create, majd npm run db:migrate
+4. program\frontend mappában: npm install
+
+Napi indítás:
+MySQL elindítása után a backendben npm run dev; a frontendben npm run dev. Cím: http://localhost:5173.

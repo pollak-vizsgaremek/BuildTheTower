@@ -16,8 +16,13 @@ export function validateConfig() {
     config.secret.length < 32 ||
     config.secret.includes("replace-me")
   ) {
+    const reason = config.secret?.includes("replace-me")
+      ? "még a .env.example mintaértéke van benne"
+      : "hiányzik vagy rövidebb 32 karakternél";
     throw new Error(
-      "Az ACCESS_TOKEN_SECRET legyen legalább 32 karakteres, véletlenszerű titok a backend/.env fájlban.",
+      `Az ACCESS_TOKEN_SECRET a backend/.env fájlban ${reason}. ` +
+        "Generálj egy véletlenszerű titkot ezzel a paranccsal, és másold be az egyenlőségjel után: " +
+        `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`,
     );
   }
 }
