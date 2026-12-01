@@ -8,7 +8,8 @@
     "start": "node ./src/index.js",
     "test": "node --test test/*.test.js",
     "test:integration": "node --test --test-concurrency=1 test/integration/*.integration.js",
-    "db:create": "node scripts/create-database.js"
+    "db:create": "node scripts/create-database.js",
+    "db:migrate": "node scripts/migrate.js"
   },
   "keywords": [],
   "author": "",

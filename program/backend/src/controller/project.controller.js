@@ -10,19 +10,19 @@ import {
 export const projectRouter = Router();
 projectRouter.use(requireAuth);
 projectRouter.get("/", async (req, res) =>
-  res.json({ projects: await listProjects(req.user.id) }),
+  res.json({ projects: await listProjects(req.ownerId) }),
 );
 projectRouter.post("/", async (req, res) =>
   res
     .status(201)
-    .json({ project: await saveProject(req.user.id, null, req.body) }),
+    .json({ project: await saveProject(req.ownerId, null, req.body) }),
 );
 projectRouter.post("/samples", async (req, res) =>
-  res.status(201).json({ projects: await importSamples(req.user.id) }),
+  res.status(201).json({ projects: await importSamples(req.ownerId) }),
 );
 projectRouter.put("/:id", async (req, res) =>
   res.json({
-    project: await saveProject(req.user.id, req.params.id, req.body),
+    project: await saveProject(req.ownerId, req.params.id, req.body),
   }),
 );
 projectRouter.post("/:id/milestones", async (req, res) =>
@@ -30,7 +30,7 @@ projectRouter.post("/:id/milestones", async (req, res) =>
     .status(201)
     .json({
       milestone: await saveMilestone(
-        req.user.id,
+        req.ownerId,
         req.params.id,
         null,
         req.body,
@@ -40,7 +40,7 @@ projectRouter.post("/:id/milestones", async (req, res) =>
 projectRouter.put("/:id/milestones/:milestoneId", async (req, res) =>
   res.json({
     milestone: await saveMilestone(
-      req.user.id,
+      req.ownerId,
       req.params.id,
       req.params.milestoneId,
       req.body,

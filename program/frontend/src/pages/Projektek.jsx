@@ -20,6 +20,7 @@ import {
 import { useNavigate } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import WorkspaceShell from "../components/WorkspaceShell";
+import { useWorkspace } from "../workspace/WorkspaceContext";
 import ProjectForm from "../components/projects/ProjectForm";
 import MilestoneForm from "../components/projects/MilestoneForm";
 import {
@@ -40,6 +41,7 @@ import {
 import "./projects.css";
 
 export default function Projektek() {
+  const { workspace } = useWorkspace();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -592,7 +594,7 @@ export default function Projektek() {
               )}
             </section>
             <footer className="projects-footer">
-              <span>Aktív Munkaterület · Budaparl Építési Csoport</span>
+              <span>Aktív munkaterület · {workspace?.name || "Saját munkaterület"}</span>
               <span>Mai nap: {today().replaceAll("-", ". ")}.</span>
             </footer>
           </>

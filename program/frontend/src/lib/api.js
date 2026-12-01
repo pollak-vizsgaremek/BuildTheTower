@@ -38,3 +38,18 @@ export const dashboardApi = (path = "", options) =>
   request(`/dashboard${path}`, options);
 export const workforceApi = (path = "", options) =>
   request(`/workforce${path}`, options);
+export const documentsApi = (path = "", options) =>
+  request(`/documents${path}`, options);
+
+export function saveBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+export const safetyApi = (path = "", options) =>
+  request(`/safety${path}`, options);
+export const accountApi = (path = "", options) =>
+  request(`/account${path}`, options);

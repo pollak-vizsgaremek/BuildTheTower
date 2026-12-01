@@ -12,6 +12,9 @@ const Privacy = lazy(() => import("./pages/Privacy.jsx"));
 const Projektek = lazy(() => import("./pages/Projektek.jsx"));
 const Munkatarsak = lazy(() => import("./pages/Munkatarsak.jsx"));
 const Dokumentumok = lazy(() => import("./pages/Dokumentumok.jsx"));
+const Munkavedelem = lazy(() => import("./pages/Munkavedelem.jsx"));
+const Beallitasok = lazy(() => import("./pages/Beallitasok.jsx"));
+const Sugo = lazy(() => import("./pages/Sugo.jsx"));
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -41,6 +44,9 @@ createRoot(document.getElementById("root")).render(
               <Route path="/Projektek" element={<Projektek />} />
               <Route path="/Munkatarsak" element={<Munkatarsak />} />
               <Route path="/Dokumentumok" element={<Dokumentumok />} />
+              <Route path="/Munkavedelem" element={<Munkavedelem />} />
+              <Route path="/Beallitasok" element={<Beallitasok />} />
+              <Route path="/Sugo" element={<Sugo />} />
             </Route>
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>

@@ -8,6 +8,8 @@ import {
   archiveStaff,
   importWorkforceSamples,
   publishAttendance,
+  deleteStaff,
+  deletePartner,
 } from "../service/workforce.service.js";
 import { pdfPrinter } from "../utils/pdf.js";
 import { AuthError } from "../utils/validation.js";
@@ -15,43 +17,51 @@ import { AuthError } from "../utils/validation.js";
 export const workforceRouter = Router();
 workforceRouter.use(requireAuth);
 workforceRouter.get("/", async (req, res) =>
-  res.json(await workforceData(req.user.id, req.query.date)),
+  res.json(await workforceData(req.ownerId, req.query.date)),
 );
 workforceRouter.post("/samples", async (req, res) =>
-  res.status(201).json(await importWorkforceSamples(req.user.id)),
+  res.status(201).json(await importWorkforceSamples(req.ownerId)),
 );
 for (const kind of ["staff", "partner"]) {
   const path = kind === "staff" ? "/staff" : "/partners";
   workforceRouter.post(path, async (req, res) =>
     res
       .status(201)
-      .json({ record: await saveWorkforce(req.user.id, kind, null, req.body) }),
+      .json({ record: await saveWorkforce(req.ownerId, kind, null, req.body) }),
   );
   workforceRouter.put(`${path}/:id`, async (req, res) =>
     res.json({
-      record: await saveWorkforce(req.user.id, kind, req.params.id, req.body),
+      record: await saveWorkforce(req.ownerId, kind, req.params.id, req.body),
     }),
   );
 }
+workforceRouter.delete("/staff/:id", async (req, res) => {
+  await deleteStaff(req.ownerId, req.params.id);
+  res.status(204).end();
+});
+workforceRouter.delete("/partners/:id", async (req, res) => {
+  await deletePartner(req.ownerId, req.params.id);
+  res.status(204).end();
+});
 workforceRouter.patch("/staff/:id", async (req, res) =>
   res.json({
-    record: await archiveStaff(req.user.id, req.params.id, req.body?.archived),
+    record: await archiveStaff(req.ownerId, req.params.id, req.body?.archived),
   }),
 );
 workforceRouter.put("/staff/:id/presence", async (req, res) =>
   res.json({
-    presence: await savePresence(req.user.id, req.params.id, req.body),
+    presence: await savePresence(req.ownerId, req.params.id, req.body),
   }),
 );
 workforceRouter.post("/publish-attendance", async (req, res) =>
   res.json({
-    attendance: await publishAttendance(req.user.id, req.body?.date),
+    attendance: await publishAttendance(req.ownerId, req.body?.date),
   }),
 );
 workforceRouter.get("/export/:format", async (req, res, next) => {
   if (!["pdf", "xlsx"].includes(req.params.format))
     throw new AuthError("Válassz PDF vagy Excel formátumot.");
-  const data = await workforceData(req.user.id, req.query.date);
+  const data = await workforceData(req.ownerId, req.query.date);
   const header = [
     "Munkatárs / csapat",
     "Típus",

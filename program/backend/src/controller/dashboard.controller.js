@@ -11,25 +11,25 @@ import {
 export const dashboardRouter = Router();
 dashboardRouter.use(requireAuth);
 dashboardRouter.get("/", async (req, res) =>
-  res.json(await getDashboard(req.user.id, req.query.date)),
+  res.json(await getDashboard(req.ownerId, req.query.date)),
 );
 dashboardRouter.post("/samples", async (req, res) =>
-  res.status(201).json(await importDashboardSamples(req.user.id)),
+  res.status(201).json(await importDashboardSamples(req.ownerId)),
 );
 dashboardRouter.post("/entries", async (req, res) =>
   res
     .status(201)
-    .json({ entry: await saveDashboardRecord(req.user.id, "entry", req.body) }),
+    .json({ entry: await saveDashboardRecord(req.ownerId, "entry", req.body) }),
 );
 dashboardRouter.post("/tasks", async (req, res) =>
   res
     .status(201)
-    .json({ task: await saveDashboardRecord(req.user.id, "task", req.body) }),
+    .json({ task: await saveDashboardRecord(req.ownerId, "task", req.body) }),
 );
 dashboardRouter.put("/tasks/:id", async (req, res) =>
   res.json({
     task: await saveDashboardRecord(
-      req.user.id,
+      req.ownerId,
       "task",
       req.body,
       req.params.id,
@@ -38,21 +38,21 @@ dashboardRouter.put("/tasks/:id", async (req, res) =>
 );
 dashboardRouter.patch("/tasks/:id", async (req, res) =>
   res.json({
-    task: await completeTask(req.user.id, req.params.id, req.body?.completed),
+    task: await completeTask(req.ownerId, req.params.id, req.body?.completed),
   }),
 );
 dashboardRouter.put("/attendance", async (req, res) =>
   res.json({
-    attendance: await saveDashboardRecord(req.user.id, "attendance", req.body),
+    attendance: await saveDashboardRecord(req.ownerId, "attendance", req.body),
   }),
 );
 dashboardRouter.put("/monthly", async (req, res) =>
   res.json({
-    monthly: await saveDashboardRecord(req.user.id, "monthly", req.body),
+    monthly: await saveDashboardRecord(req.ownerId, "monthly", req.body),
   }),
 );
 dashboardRouter.get("/export.pdf", async (req, res, next) => {
-  const data = await getDashboard(req.user.id, req.query.date);
+  const data = await getDashboard(req.ownerId, req.query.date);
   const doc = printer.createPdfKitDocument({
     info: { title: `BuildTheTower – Napi építési napló – ${data.date}` },
     defaultStyle: {

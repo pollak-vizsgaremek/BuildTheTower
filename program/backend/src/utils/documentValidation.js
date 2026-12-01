@@ -26,11 +26,36 @@ const categories = [
 ];
 const statuses = ["approved", "revision", "pending", "official", "signed"];
 const uuid = /^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i;
+export const isUuid = (value) => typeof value === "string" && uuid.test(value);
 
 export function documentExtension(fileName) {
   const match = /\.([a-z0-9]{1,10})$/i.exec(String(fileName || ""));
   const extension = match?.[1].toLowerCase();
   return extension && documentTypes[extension] ? extension : null;
+}
+
+// Strip any path component and control characters from the stored name.
+export function cleanFileName(value) {
+  return String(value || "")
+    .split(/[\\/]/)
+    .pop()
+    .replace(/[\u0000-\u001f\u007f"]/g, "")
+    .trim()
+    .slice(0, 200);
+}
+
+export function validateFileName(value) {
+  const fileName = cleanFileName(value);
+  const extension = documentExtension(fileName);
+  if (!fileName)
+    throw new AuthError("Ellenőrizd a megadott adatokat.", 400, {
+      file: "Válassz feltöltendő fájlt.",
+    });
+  if (!extension)
+    throw new AuthError("Ellenőrizd a megadott adatokat.", 400, {
+      file: "Nem támogatott fájltípus. Engedélyezett: PDF, PNG, JPG, WEBP, DWG, DXF, DOCX, XLSX, TXT, ZIP.",
+    });
+  return { fileName, extension };
 }
 
 export function validateDocument(input, { upload = false } = {}) {
@@ -54,24 +79,17 @@ export function validateDocument(input, { upload = false } = {}) {
   if (!statuses.includes(body.status))
     fields.status = "Válassz érvényes státuszt.";
   result.projectId = body.projectId || null;
-  if (
-    result.projectId &&
-    (typeof result.projectId !== "string" || !uuid.test(result.projectId))
-  )
+  if (result.projectId && !isUuid(result.projectId))
     fields.projectId = "Érvénytelen projekt.";
+  result.folderId = body.folderId || null;
+  if (result.folderId && !isUuid(result.folderId))
+    fields.folderId = "Érvénytelen mappa.";
   if (upload) {
-    // Strip any path component and control characters from the stored name.
-    const name = String(body.fileName || "")
-      .split(/[\\/]/)
-      .pop()
-      .replace(/[\u0000-\u001f\u007f"]/g, "")
-      .trim();
-    result.fileName = name.slice(0, 200);
-    result.extension = documentExtension(name);
-    if (!name) fields.file = "Válassz feltöltendő fájlt.";
-    else if (!result.extension)
-      fields.file =
-        "Nem támogatott fájltípus. Engedélyezett: PDF, PNG, JPG, WEBP, DWG, DXF, DOCX, XLSX, TXT, ZIP.";
+    try {
+      Object.assign(result, validateFileName(body.fileName));
+    } catch (error) {
+      Object.assign(fields, error.fields);
+    }
   }
   if (Object.keys(fields).length)
     throw new AuthError("Ellenőrizd a megadott adatokat.", 400, fields);

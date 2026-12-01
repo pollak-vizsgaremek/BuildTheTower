@@ -11,6 +11,14 @@
 - `Project.model.js`: `projects` és `project_milestones` táblák, User → Project → Milestone kapcsolattal. `src/data/sampleProjects.js`: külön kérésre importálható fiktív adatok.
 - `Dashboard.model.js`, `dashboard.service.js`, `dashboard.controller.js`: `/api/v1/dashboard`, saját napló, teendők, napi létszám és havi pénzügy; PDF-export a backend pdfmake csomagjával, beágyazott Roboto betűkészlettel.
 
+- `Document.model.js`, `document.service.js`, `document.controller.js`: `/api/v1/documents`. A fájl bájtjai külön `document_files` táblában (LONGBLOB) vannak, hogy a lista ne töltse be őket. Feltöltés `application/octet-stream` törzzsel, metaadat az URI-kódolt `X-Document-Meta` fejlécben; max. 15 MB, kiterjesztés-fehérlista, a kiszolgált Content-Type mindig a szerver listájából jön.
+
+- Munkaterület: `Workspace.model.js` (workspaces, workspace_members, workspace_invites), `workspace.service.js`, `account.controller.js` (`/api/v1/account`: profil, jelszó, munkaterület, meghívók, tagok). A `requireAuth` beállítja a `req.ownerId`-t (az aktív munkaterület tulajdonosa) és a `req.workspaceRole`-t (owner/admin/member/viewer); az üzleti controllerek `req.ownerId`-t adnak a service-eknek, nem `req.user.id`-t. Megtekintő csak GET-et futtathat. A meghívókód egyszer használható, 7 napig érvényes, csak SHA-256 hash-e tárolódik.
+- `Safety.model.js`, `safety.service.js`, `safety.controller.js`: `/api/v1/safety` munkavédelmi napló; a `closedAt` szerveroldali.
+- `insight.service.js`, `insight.controller.js`: `/api/v1/notifications` (lejáró képesítés/biztosítás/szerződés, lejárt teendő, kritikus HSE) és `/api/v1/search` (LIKE, escape-elt %/_).
+- Dokumentum-mappák (`document_folders`) és korábbi verziók (`document_revisions`); `PUT /documents/:id/file` új verziót tölt fel, a régi a revíziók közé kerül.
+- `scripts/migrate.js` (`npm run db:migrate`): idempotens, csak oszlopot hozzáadó migráció. Az `index.js` induláskor ellenőrzi, és elavult sémánál érthető üzenettel leáll.
+
 ## Munkaszabályok
 - A publikus hibák és felhasználói szövegek magyar nyelvűek, UTF-8 kódolással.
 - Titkok csak környezeti változóban/ignorált `.env` fájlban; példák a `.env.example` fájlba kerüljenek.
@@ -28,7 +36,7 @@
 - Napló/teendő projekthivatkozásánál ellenőrizd a tulajdonost. A completedAt és isDemo mező szerveroldali. A belső napló nem hivatalos e-építési napló-integráció.
 
 ## Parancsok
-- `npm install`, `npm run dev`, `npm start`, `npm test`.
+- `npm install`, `npm run db:migrate`, `npm run dev`, `npm start`, `npm test`.
 - Indítás előtt szükséges a `.env` és a benne megadott létező MySQL-adatbázis.
 - A hitelesítési változásokat sikeres és hibás belépéssel, duplikált regisztrációval, `/me` és kijelentkezés ellenőrzésével vizsgáld.
 - `npm run test:integration`: `TEST_DB_NAME` változóval megadott, `_test` végű külön adatbázison ellenőrzi az authot és a projektadatfolyamot, beleértve a fiókok közötti hozzáférés tiltását.

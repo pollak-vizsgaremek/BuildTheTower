@@ -166,3 +166,24 @@ export async function importWorkforceSamples(ownerId) {
   });
   return workforceData(ownerId);
 }
+
+export async function deleteStaff(ownerId, id) {
+  await sequelize.transaction(async (transaction) => {
+    const staff = await findOwned(Staff, ownerId, id, { transaction });
+    await StaffPresence.destroy({ where: { ownerId, staffId: id }, transaction });
+    await staff.destroy({ transaction });
+  });
+}
+export async function deletePartner(ownerId, id) {
+  await sequelize.transaction(async (transaction) => {
+    const partner = await findOwned(Partner, ownerId, id, { transaction });
+    // Subcontractor staff must always reference a company, so block instead of orphaning them.
+    const linked = await Staff.count({ where: { ownerId, partnerId: id }, transaction });
+    if (linked)
+      throw new AuthError(
+        `A partnerhez ${linked} munkatárs vagy csapat tartozik. Előbb rendeld őket másik céghez, vagy töröld az adatlapjukat. Ha csak szünetel az együttműködés, állítsd a státuszt „Lezárt” értékre.`,
+        409,
+      );
+    await partner.destroy({ transaction });
+  });
+}

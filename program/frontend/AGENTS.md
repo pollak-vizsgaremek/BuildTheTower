@@ -3,7 +3,11 @@
 ## Felépítés
 - React 19, JavaScript JSX, Vite, React Router, Lucide ikonok.
 - `src/main.jsx`: útvonalak, lazy oldalak, Suspense, AuthProvider.
-- `src/pages/`: Login, Register, Home, Privacy, Projektek; a munkatárs- és dokumentummodul még váz.
+- `src/pages/`: Login, Register, Home, Privacy, Projektek, Munkatarsak, Dokumentumok, Munkavedelem, Beallitasok, Sugo.
+- `src/workspace/`: munkaterület-kontextus (`useWorkspace`: név, szerepkör, `canEdit`, `canManage`); a ProtectedRoute tölti be. Megtekintőnél rejtsd el a szerkesztő gombokat; a backend úgyis 403-at ad.
+- `WorkspaceShell`: globális kereső (`/api/v1/search`, a találat `?q=` paraméterrel nyitja a céloldalt), értesítésközpont (`/api/v1/notifications` + az oldal mérföldkövei), a kompakt oldalsáv és a kikapcsolt értesítéstípusok localStorage-ban. A Shell propjai opcionálisak.
+- `src/pages/modules.css`: a Munkatársak és Dokumentumok oldal közös stílusa; `components/workforce/WorkforceForm.jsx`: munkatárs, partner és napi jelenlét űrlap; `components/documents/DocumentForm.jsx`: feltöltés és metaadat-szerkesztés.
+- Tipográfia: a munkaterület alapmérete 14px, a legkisebb felirat 11–12px; új elemnél ne menj 11px alá.
 - `src/components/`: közös auth-elrendezés, mező, logó és Google-belépés.
 - `src/auth/`: munkamenetállapot és védett útvonalak; `src/lib/api.js`: közös fetch-kezelés.
 - `src/styles.css`: reszponzív felület. `public/images/`: helyi képek.
@@ -16,7 +20,7 @@
 - Magyar felhasználói szöveg, UTF-8; kövesd a referenciák narancs–sötétkék–világos színvilágát.
 - Mobilon az űrlap legyen elsődleges, vízszintes görgetés nélkül.
 - Közös elemekhez meglévő komponenst használj. Tartsd meg a címkéket, billentyűzetes fókuszt, aria hibajelzéseket és a jelszó láthatóságának kapcsolóját.
-- Relatív API-címek: `/api/v1/auth`, `/api/v1/projects`; Vite-proxy a backend 3300 portjára. `API_PROXY_TARGET` változóval külön tesztbackend használható.
+- Relatív API-címek: `/api/v1/auth`, `/api/v1/projects`, `/api/v1/workforce`, `/api/v1/documents`; Vite-proxy a backend 3300 portjára. `API_PROXY_TARGET` változóval külön tesztbackend használható.
 - Tokent ne tárolj localStorage-ban. A HttpOnly sütit a backend kezeli; minden kérés `credentials: include` beállítású.
 - A Google kliensazonosítót a backend `/config` végpontja adja, a hitelesítést a szerver ellenőrzi. Titkos kulcs nem kerülhet a kliensbe.
 - Kezeld a betöltést, hálózati hibát, hibás mezőket és többszörös elküldést. Nem konfigurált integrációt ne tüntess fel működőként.

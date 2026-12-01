@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "./AuthContext";
+import WorkspaceProvider from "../workspace/WorkspaceProvider";
 export default function ProtectedRoute() {
   const { user, loading, error, reload } = useAuth();
   const location = useLocation();
@@ -19,7 +20,9 @@ export default function ProtectedRoute() {
       </div>
     );
   return user ? (
-    <Outlet />
+    <WorkspaceProvider key={user.id}>
+      <Outlet />
+    </WorkspaceProvider>
   ) : (
     <Navigate to="/login" state={{ from: location.pathname }} replace />
   );

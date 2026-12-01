@@ -61,6 +61,10 @@ export const Document = sequelize.define(
       defaultValue: "",
     },
     notes: { type: DataTypes.TEXT, allowNull: false, defaultValue: "" },
+    // Added by scripts/migrate.js on databases created before folders/revisions.
+    folderId: { type: DataTypes.UUID, allowNull: true },
+    revision: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
+    isDemo: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
   },
   {
     tableName: "documents",
@@ -87,6 +91,53 @@ Document.hasOne(DocumentFile, {
   as: "file",
   onDelete: "CASCADE",
 });
+
+export const DocumentFolder = sequelize.define(
+  "DocumentFolder",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    ownerId: {
+      type: DataTypes.UUID,
+      allowNull: false,
+      references: { model: User, key: "id" },
+      onDelete: "CASCADE",
+    },
+    name: { type: DataTypes.STRING(80), allowNull: false },
+  },
+  { tableName: "document_folders", indexes: [{ fields: ["ownerId"] }] },
+);
+
+// Earlier file versions; the current one stays in document_files.
+export const DocumentRevision = sequelize.define(
+  "DocumentRevision",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    documentId: {
+      type: DataTypes.UUID,
+      allowNull: false,
+      references: { model: Document, key: "id" },
+      onDelete: "CASCADE",
+    },
+    revision: { type: DataTypes.INTEGER, allowNull: false },
+    fileName: { type: DataTypes.STRING(200), allowNull: false },
+    extension: { type: DataTypes.STRING(10), allowNull: false },
+    size: { type: DataTypes.INTEGER, allowNull: false },
+    version: { type: DataTypes.STRING(20), allowNull: false, defaultValue: "" },
+    data: { type: DataTypes.BLOB("long"), allowNull: false },
+  },
+  {
+    tableName: "document_revisions",
+    indexes: [{ unique: true, fields: ["documentId", "revision"] }],
+  },
+);
 
 export function publicDocument(record) {
   const { ownerId: _owner, ...data } = record.get({ plain: true });

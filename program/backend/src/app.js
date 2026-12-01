@@ -7,6 +7,10 @@ import { authRouter } from "./controller/auth.controller.js";
 import { projectRouter } from "./controller/project.controller.js";
 import { dashboardRouter } from "./controller/dashboard.controller.js";
 import { workforceRouter } from "./controller/workforce.controller.js";
+import { documentRouter } from "./controller/document.controller.js";
+import { safetyRouter } from "./controller/safety.controller.js";
+import { accountRouter } from "./controller/account.controller.js";
+import { insightRouter } from "./controller/insight.controller.js";
 
 export const app = express();
 app.disable("x-powered-by");
@@ -27,6 +31,10 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/projects", projectRouter);
 app.use("/api/v1/dashboard", dashboardRouter);
 app.use("/api/v1/workforce", workforceRouter);
+app.use("/api/v1/documents", documentRouter);
+app.use("/api/v1/safety", safetyRouter);
+app.use("/api/v1/account", accountRouter);
+app.use("/api/v1", insightRouter);
 app.use((_req, res) =>
   res.status(404).json({ message: "Nem található végpont." }),
 );

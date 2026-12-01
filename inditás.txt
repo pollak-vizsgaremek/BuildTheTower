@@ -1,1 +1,1 @@
-Indítás: MySQL elindítása után a backendben npm run db:create, majd npm run dev; a frontendben npm run dev. Cím: http://localhost:5173.
+Indítás: MySQL elindítása után a backendben npm run db:create, majd npm run db:migrate, majd npm run dev; a frontendben npm run dev. Cím: http://localhost:5173.
