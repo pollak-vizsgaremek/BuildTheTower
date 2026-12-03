@@ -155,7 +155,7 @@ fieldset {
 }
 .brand-description {
   color: #4d5b90;
-  font-size: clamp(19px, 1.88vw, 30px);
+  font-size: clamp(10px, 1.20vw, 30px);
   line-height: 1.35;
   font-weight: 550;
   letter-spacing: -0.7px;
@@ -172,7 +172,7 @@ fieldset {
   display: flex;
   align-items: center;
   gap: 25px;
-  font-size: clamp(16px, 1.4vw, 23px);
+  font-size: clamp(12px, 1vw, 23px);
   font-weight: 450;
   letter-spacing: -0.5px;
 }
@@ -629,6 +629,9 @@ fieldset:disabled {
   padding: 16px;
   background: #fff3e5;
   border-radius: 8px;
+}
+.foCim {
+  font-size:xx-large
 }
 @media (min-width: 1600px) {
   .auth-page {

@@ -127,9 +127,6 @@ export default function Login() {
       <p className="switch-page">
         Még nincs fiókja? <Link to="/register">Regisztráció</Link>
       </p>
-      <footer className="auth-footer">
-        Aktív Munkaterület<span>Tervrajzok &amp; Dokumentumok</span>
-      </footer>
       <dialog
         ref={dialog}
         className="help-dialog"

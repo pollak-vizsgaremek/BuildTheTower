@@ -21,23 +21,25 @@ export default function AuthLayout({
     <main className={`auth-page ${variant}`}>
       <section
         className="brand-panel"
-        aria-label="Aktív Munkaterület bemutatkozás"
+        aria-label="BuildTheTower"
       >
         <div className="brand-content">
           <div className="brand">
             <BuildingMark />
             <p>
-              AKTÍV MUNKATERÜLET<span>Építési Csoportok számára</span>
+              <span className="foCim">BuildTheTower</span>
+              {/* <span className="foCimAlatt">Építési csoportok számára</span> */}
             </p>
           </div>
           <h1>
-            Tervrajzok &amp;
+            
             <br />
-            Dokumentumok
+            
           </h1>
           <p className="brand-description">
-            Hatékony projektmenedzsment
-            <br className="desktop-break" /> és dokumentumkezelés egy helyen.
+            Hatékony projektmenedzsment <br />
+            és dokumentumkezelés egy helyen, <br />
+            építési csoportok számára.
           </p>
           <ul className="features">
             {features.map(([Icon, text]) => (
